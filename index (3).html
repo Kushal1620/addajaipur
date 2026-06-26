@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adda Jaipur — Celebrating Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --ivory:    #FAF7F2;
+      --cream:    #F2EBE0;
+      --blush:    #E8C9AD;
+      --terracotta: #C1714E;
+      --rust:     #8B3E2F;
+      --mahogany: #5C1F1F;
+      --gold:     #C9A84C;
+      --gold-light: #E2C97E;
+      --charcoal: #1A1410;
+      --mid:      #5A4A3A;
+      --muted:    #9A8570;
+      --white:    #FFFFFF;
+      --nav-h:    72px;
+      --radius:   4px;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 3px; }
+
+    /* ===== LOADER ===== */
+    #loader {
+      position: fixed; inset: 0; background: var(--mahogany);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 9999; transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    #loader .loader-logo {
+      font-family: 'Cinzel', serif; color: var(--gold); font-size: 2.8rem;
+      font-weight: 700; letter-spacing: 0.4em; margin-bottom: 12px;
+      animation: shimmer 1.5s ease-in-out infinite;
+    }
+    #loader .loader-tagline {
+      font-family: 'Cormorant Garamond', serif; color: var(--blush);
+      font-size: 1rem; letter-spacing: 0.2em; font-style: italic;
+    }
+    #loader .loader-bar {
+      width: 160px; height: 2px; background: rgba(255,255,255,0.15);
+      margin-top: 28px; border-radius: 2px; overflow: hidden;
+    }
+    #loader .loader-bar-fill {
+      height: 100%; background: var(--gold); border-radius: 2px;
+      animation: loadBar 1.8s ease forwards;
+    }
+    @keyframes shimmer {
+      0%,100% { opacity: 1; } 50% { opacity: 0.6; }
+    }
+    @keyframes loadBar {
+      from { width: 0; } to { width: 100%; }
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    /* Ensure the navbar is above hero overlays and page elements */
+    #navbar { z-index: 2000; }
+    /* Avoid shifting the whole document; add top padding to hero only so content isn't hidden under the fixed nav */
+    #hero { padding-top: var(--nav-h); }
+    #navbar.scrolled {
+      background: rgba(250,247,242,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 24px rgba(0,0,0,0.06);
+    }
+    #navbar.transparent { background: transparent; }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.35rem;
+      letter-spacing: 0.25em; color: var(--white);
+      transition: color var(--transition);
+    }
+    #navbar.scrolled .nav-logo { color: var(--mahogany); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2.2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.88);
+      transition: color var(--transition); position: relative; padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width var(--transition);
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    #navbar.scrolled .nav-links a { color: var(--mid); }
+    #navbar.scrolled .nav-links a:hover { color: var(--terracotta); }
+
+    .nav-actions { display: flex; align-items: center; gap: 1.4rem; }
+    .nav-action-btn {
+      position: relative; color: rgba(255,255,255,0.88); font-size: 1rem;
+      transition: color var(--transition), transform 0.2s ease;
+    }
+    .nav-action-btn:hover { color: var(--gold); transform: scale(1.1); }
+    #navbar.scrolled .nav-action-btn { color: var(--mid); }
+    #navbar.scrolled .nav-action-btn:hover { color: var(--terracotta); }
+
+    .badge {
+      position: absolute; top: -7px; right: -7px;
+      background: var(--terracotta); color: #fff; font-size: 0.6rem;
+      font-weight: 700; width: 17px; height: 17px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1; transition: transform 0.2s ease;
+    }
+    .badge.bump { animation: bump 0.3s ease; }
+    @keyframes bump { 0%,100%{transform:scale(1)} 50%{transform:scale(1.4)} }
+
+    /* Search bar in nav */
+    .nav-search { position: relative; }
+    #search-input {
+      width: 0; opacity: 0; padding: 6px 0; border: none; border-bottom: 1px solid transparent;
+      background: transparent; font-family: 'Inter', sans-serif; font-size: 0.85rem;
+      color: var(--charcoal); transition: width 0.4s ease, opacity 0.3s ease, border-color 0.3s ease;
+    }
+    #search-input.open {
+      width: 200px; opacity: 1; padding: 6px 12px;
+      border-bottom-color: var(--terracotta);
+    }
+    #search-input::placeholder { color: var(--muted); }
+    #search-input:focus { outline: none; }
+
+    /* Mobile menu toggle */
+    .menu-toggle { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .menu-toggle span {
+      display: block; width: 22px; height: 2px; background: var(--white);
+      transition: all 0.3s ease; border-radius: 2px;
+    }
+    #navbar.scrolled .menu-toggle span { background: var(--charcoal); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative; height: 100vh; min-height: 600px;
+      background: url('pic/bg_logo.png') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(92,31,31,0.65) 0%, rgba(26,20,16,0.45) 60%, rgba(201,113,78,0.15) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      animation: heroFadeIn 1.2s 0.5s ease both;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      color: var(--gold-light); font-size: 1.05rem; letter-spacing: 0.2em;
+      margin-bottom: 16px; display: block;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; color: var(--white); letter-spacing: 0.08em;
+      line-height: 1.05; text-shadow: 0 4px 32px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+    }
+    .hero-title span { color: var(--gold-light); }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+      color: rgba(255,255,255,0.82); letter-spacing: 0.12em; font-weight: 300;
+      margin-bottom: 40px; display: block;
+    }
+    .hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 34px; font-family: 'Cinzel', serif; font-size: 0.78rem;
+      font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--terracotta); color: var(--white);
+      border: 2px solid var(--terracotta); border-radius: var(--radius);
+      transition: all var(--transition); position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--mahogany); transform: scaleX(0); transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; }
+    .btn-primary:hover { border-color: var(--mahogany); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 32px; font-family: 'Cinzel', serif; font-size: 0.78rem;
+      font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.6); border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12); border-color: var(--white);
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .section-heading {
+      text-align: center; padding: 4rem 2rem 1rem;
+    }
+    .section-heading .eyebrow {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      color: var(--terracotta); font-size: 1rem; letter-spacing: 0.2em;
+      display: block; margin-bottom: 10px;
+    }
+    .section-heading h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; letter-spacing: 0.12em; color: var(--mahogany);
+    }
+    .section-heading .rule {
+      width: 60px; height: 2px; background: var(--gold);
+      margin: 16px auto 0; border-radius: 2px;
+    }
+
+    /* ===== MARQUEE STRIP ===== */
+    .marquee-strip {
+      background: var(--mahogany); overflow: hidden; padding: 12px 0;
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif; font-size: 0.88rem;
+      color: var(--gold-light); letter-spacing: 0.18em; padding: 0 2.5rem;
+      font-style: italic;
+    }
+    .marquee-dot { color: var(--terracotta); margin: 0 0.3rem; }
+
+    /* ===== COLLECTIONS GRID ===== */
+    .collections-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; background: var(--cream); padding: 2px;
+      margin: 2rem 2rem 0;
+    }
+    .collection-card {
+      position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer;
+    }
+    .collection-card:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .collection-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .collection-card:hover img { transform: scale(1.06); }
+    .collection-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(92,31,31,0.82) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem 1.8rem;
+    }
+    .collection-card-label {
+      font-family: 'Cinzel', serif; color: var(--gold-light);
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .collection-card h3 {
+      font-family: 'Cinzel', serif; color: var(--white);
+      font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .collection-card p {
+      font-family: 'Cormorant Garamond', serif; color: rgba(255,255,255,0.78);
+      font-size: 0.95rem; line-height: 1.5; margin-bottom: 14px;
+    }
+    .collection-card a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold-light);
+      transition: gap var(--transition);
+    }
+    .collection-card a:hover { gap: 12px; }
+
+    /* ===== PRODUCT SECTION ===== */
+    .products-section { padding: 0 2rem 4rem; }
+    .category-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 2rem 0 1.2rem; border-bottom: 1px solid var(--cream);
+      margin-bottom: 1.8rem;
+    }
+    .category-header h3 {
+      font-family: 'Cinzel', serif; font-size: 1.1rem;
+      font-weight: 600; color: var(--mahogany); letter-spacing: 0.1em;
+    }
+    .category-header .view-all {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--terracotta);
+      display: flex; align-items: center; gap: 5px;
+      transition: gap var(--transition);
+    }
+    .category-header .view-all:hover { gap: 10px; }
+
+    .products-scroll {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.6rem;
+    }
+
+    /* ===== PRODUCT CARD ===== */
+    .product-card {
+      background: var(--white); border-radius: 2px;
+      overflow: hidden; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: box-shadow var(--transition), transform var(--transition);
+      position: relative;
+    }
+    .product-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      transform: translateY(-3px);
+    }
+    .product-img-wrap {
+      position: relative; aspect-ratio: 3/4; overflow: hidden;
+      background: var(--cream);
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--mahogany); color: var(--gold-light);
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 2px;
+    }
+    .product-actions {
+      position: absolute; right: 10px; top: 10px;
+      display: flex; flex-direction: column; gap: 7px;
+      opacity: 0; transform: translateX(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+    .product-action-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mid); font-size: 0.85rem;
+      transition: background var(--transition), color var(--transition);
+    }
+    .product-action-btn:hover { background: var(--terracotta); color: var(--white); }
+    .product-action-btn.wishlisted { background: var(--rust); color: var(--white); }
+
+    .quick-view-btn {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--mahogany); color: var(--gold-light);
+      font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 10px; text-align: center;
+      transform: translateY(100%); transition: transform 0.3s ease;
+    }
+    .product-card:hover .quick-view-btn { transform: translateY(0); }
+
+    .product-info { padding: 14px 16px 16px; }
+    .product-info h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      font-weight: 600; color: var(--charcoal); line-height: 1.35; margin-bottom: 4px;
+    }
+    .product-sizes {
+      font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 10px;
+    }
+    .product-price-row {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-price {
+      font-family: 'Cinzel', serif; font-size: 1rem;
+      font-weight: 700; color: var(--mahogany);
+    }
+    .add-cart-btn {
+      padding: 6px 14px; background: var(--terracotta); color: var(--white);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; border-radius: 2px;
+      transition: background var(--transition);
+    }
+    .add-cart-btn:hover { background: var(--mahogany); }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; margin: 4rem 2rem; background: var(--cream);
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .about-img { aspect-ratio: 1; overflow: hidden; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; }
+    .about-content {
+      padding: 4rem 3.5rem; display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .about-content .eyebrow {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      color: var(--terracotta); font-size: 1rem; letter-spacing: 0.18em;
+      margin-bottom: 12px;
+    }
+    .about-content h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700; color: var(--mahogany); letter-spacing: 0.06em;
+      line-height: 1.2; margin-bottom: 20px;
+    }
+    .about-content p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+      color: var(--mid); line-height: 1.8; margin-bottom: 14px;
+    }
+    .about-stats {
+      display: flex; gap: 2.5rem; margin: 1.8rem 0;
+      padding: 1.5rem 0; border-top: 1px solid var(--blush); border-bottom: 1px solid var(--blush);
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: 2rem;
+      font-weight: 900; color: var(--mahogany);
+    }
+    .stat-label {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--muted); margin-top: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--charcoal); color: var(--blush); margin-top: 6rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding: 4rem 3rem 3rem;
+    }
+    .footer-brand .brand-name {
+      font-family: 'Cinzel', serif; font-size: 1.5rem;
+      font-weight: 700; letter-spacing: 0.25em; color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      color: var(--muted); line-height: 1.7; max-width: 280px;
+      margin-bottom: 20px;
+    }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem;
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      background: var(--terracotta); border-color: var(--terracotta);
+      color: var(--white); transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif; font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      font-size: 0.88rem; color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--blush); }
+    .footer-contact p {
+      font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .footer-contact i { color: var(--terracotta); margin-top: 2px; flex-shrink: 0; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.4rem 3rem; display: flex;
+      align-items: center; justify-content: space-between;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ===== CART DRAWER ===== */
+    #cart-overlay {
+      position: fixed; inset: 0; background: rgba(26,20,16,0.55);
+      z-index: 2000; opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    #cart-overlay.open { opacity: 1; visibility: visible; }
+    #cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px;
+      background: var(--ivory); z-index: 2001;
+      transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
+    #cart-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      padding: 1.4rem 1.8rem; border-bottom: 1px solid var(--cream);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-header h3 {
+      font-family: 'Cinzel', serif; font-size: 1rem;
+      font-weight: 700; letter-spacing: 0.1em; color: var(--mahogany);
+    }
+    .close-drawer {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--cream); color: var(--mid); font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .close-drawer:hover { background: var(--blush); }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.2rem 1.8rem; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; text-align: center; gap: 12px;
+    }
+    .cart-empty i { font-size: 2.5rem; color: var(--blush); }
+    .cart-empty p {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+      color: var(--muted);
+    }
+    .cart-item {
+      display: flex; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--cream); align-items: flex-start;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+    .cart-item-img {
+      width: 70px; height: 90px; object-fit: cover;
+      border-radius: 2px; background: var(--cream); flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-info h4 {
+      font-family: 'Cormorant Garamond', serif; font-size: 0.95rem;
+      font-weight: 600; color: var(--charcoal); margin-bottom: 4px; line-height: 1.35;
+    }
+    .cart-item-size {
+      font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .cart-item-price {
+      font-family: 'Cinzel', serif; font-size: 0.92rem;
+      font-weight: 700; color: var(--mahogany);
+    }
+    .qty-control {
+      display: flex; align-items: center; gap: 8px; margin-top: 8px;
+    }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--cream); color: var(--mid); font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .qty-btn:hover { background: var(--blush); }
+    .qty-num { font-size: 0.88rem; font-weight: 600; min-width: 18px; text-align: center; }
+    .remove-btn { color: var(--muted); font-size: 0.78rem; margin-top: 4px; transition: color var(--transition); }
+    .remove-btn:hover { color: var(--rust); }
+
+    .cart-footer { padding: 1.4rem 1.8rem; border-top: 1px solid var(--cream); }
+    .cart-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .cart-total-label {
+      font-family: 'Cinzel', serif; font-size: 0.8rem;
+      letter-spacing: 0.12em; color: var(--mid); text-transform: uppercase;
+    }
+    .cart-total-price {
+      font-family: 'Cinzel', serif; font-size: 1.3rem;
+      font-weight: 900; color: var(--mahogany);
+    }
+    .checkout-btn {
+      width: 100%; padding: 15px; background: var(--mahogany); color: var(--gold-light);
+      font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background var(--transition);
+    }
+    .checkout-btn:hover { background: var(--rust); }
+
+    /* ===== WISHLIST DRAWER (reuses cart styles) ===== */
+    #wishlist-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px;
+      background: var(--ivory); z-index: 2001;
+      transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
+    #wishlist-drawer.open { transform: translateX(0); }
+
+    /* ===== AUTH MODAL ===== */
+    #auth-overlay {
+      position: fixed; inset: 0; background: rgba(26,20,16,0.6);
+      z-index: 3000; opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    #auth-overlay.open { opacity: 1; visibility: visible; }
+    .auth-modal {
+      background: var(--ivory); width: 440px; max-width: 95vw;
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+      animation: modalIn 0.35s ease both;
+    }
+    @keyframes modalIn { from { opacity:0; transform:scale(0.94) translateY(16px); } to { opacity:1; transform:none; } }
+    .auth-header {
+      background: var(--mahogany); padding: 2rem; text-align: center;
+    }
+    .auth-header .brand {
+      font-family: 'Cinzel', serif; font-size: 1.3rem;
+      font-weight: 700; letter-spacing: 0.25em; color: var(--gold-light);
+    }
+    .auth-header p {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      color: var(--blush); font-size: 0.9rem; margin-top: 4px;
+    }
+    .auth-tabs {
+      display: flex; border-bottom: 1px solid var(--cream);
+    }
+    .auth-tab {
+      flex: 1; padding: 14px; text-align: center;
+      font-family: 'Cinzel', serif; font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .auth-tab.active { color: var(--mahogany); border-bottom-color: var(--terracotta); }
+    .auth-body { padding: 2rem; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--mid); margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--blush); border-radius: var(--radius);
+      background: var(--white); font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      color: var(--charcoal); transition: border-color var(--transition);
+    }
+    .form-group input:focus { outline: none; border-color: var(--terracotta); }
+    .form-group input::placeholder { color: var(--muted); }
+    .auth-submit {
+      width: 100%; padding: 13px; background: var(--terracotta); color: var(--white);
+      font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background var(--transition);
+      margin-top: 8px;
+    }
+    .auth-submit:hover { background: var(--mahogany); }
+    .auth-close-wrap { text-align: right; padding: 0 2rem 1rem; }
+    .auth-close {
+      font-size: 0.78rem; color: var(--muted);
+      text-decoration: underline; cursor: pointer;
+    }
+    .auth-close:hover { color: var(--terracotta); }
+    .auth-message {
+      font-size: 0.82rem; color: var(--muted);
+      text-align: center; margin-top: 12px;
+    }
+    .auth-error {
+      background: #fef2f2; border: 1px solid #fecaca;
+      color: #b91c1c; padding: 10px; border-radius: var(--radius);
+      font-size: 0.82rem; margin-bottom: 12px; display: none;
+    }
+
+    /* ===== PRODUCT MODAL ===== */
+    #product-overlay {
+      position: fixed; inset: 0; background: rgba(26,20,16,0.65);
+      z-index: 3000; opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+      backdrop-filter: blur(6px);
+    }
+    #product-overlay.open { opacity: 1; visibility: visible; }
+    .product-modal {
+      background: var(--white); border-radius: 4px; max-width: 860px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+      max-height: 90vh; animation: modalIn 0.35s ease both;
+    }
+    .modal-img-side {
+      background: var(--cream); overflow: hidden;
+    }
+    .modal-img-side img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-info-side { padding: 2.5rem 2.2rem; overflow-y: auto; position: relative; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--cream); color: var(--mid); font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition);
+    }
+    .modal-close:hover { background: var(--blush); }
+    .modal-category {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 600; margin-bottom: 8px;
+    }
+    .modal-title {
+      font-family: 'Cinzel', serif; font-size: 1.3rem;
+      font-weight: 700; color: var(--mahogany); line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .modal-price {
+      font-family: 'Cinzel', serif; font-size: 1.6rem;
+      font-weight: 900; color: var(--mahogany); margin-bottom: 20px;
+    }
+    .modal-desc {
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      color: var(--mid); line-height: 1.8; margin-bottom: 22px;
+    }
+    .size-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--mid); margin-bottom: 8px;
+    }
+    .size-options { display: flex; gap: 8px; margin-bottom: 22px; }
+    .size-btn {
+      padding: 7px 14px; border: 1px solid var(--blush);
+      border-radius: 2px; font-size: 0.78rem; font-weight: 600;
+      color: var(--mid); transition: all var(--transition);
+    }
+    .size-btn:hover, .size-btn.selected {
+      background: var(--mahogany); color: var(--white); border-color: var(--mahogany);
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .modal-add-cart {
+      padding: 13px; background: var(--terracotta); color: var(--white);
+      font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      border-radius: var(--radius); transition: background var(--transition);
+    }
+    .modal-add-cart:hover { background: var(--mahogany); }
+    .modal-wishlist {
+      padding: 12px; border: 1px solid var(--blush);
+      color: var(--mid); font-family: 'Cinzel', serif; font-size: 0.75rem;
+      font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border-radius: var(--radius); transition: all var(--transition);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .modal-wishlist:hover {
+      background: var(--rust); color: var(--white); border-color: var(--rust);
+    }
+
+    /* ===== TOAST ===== */
+    #toast-container {
+      position: fixed; bottom: 2rem; right: 2rem;
+      display: flex; flex-direction: column; gap: 10px; z-index: 5000;
+    }
+    .toast {
+      background: var(--charcoal); color: var(--blush);
+      padding: 12px 18px; border-radius: var(--radius);
+      font-size: 0.82rem; display: flex; align-items: center; gap: 10px;
+      min-width: 220px; max-width: 300px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      animation: toastIn 0.3s ease;
+      border-left: 3px solid var(--terracotta);
+    }
+    .toast.success { border-left-color: #16a34a; }
+    .toast.error { border-left-color: #dc2626; }
+    @keyframes toastIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes toastOut { from { opacity:1; } to { opacity:0; transform:translateX(20px); } }
+
+    /* ===== USER PANEL ===== */
+    .user-panel {
+      position: absolute; top: calc(var(--nav-h) + 8px); right: 0;
+      width: 200px; background: var(--white);
+      border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      overflow: hidden; opacity: 0; visibility: hidden;
+      transform: translateY(-8px); transition: all 0.25s ease;
+    }
+    .user-panel.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .user-panel-header {
+      padding: 14px 16px; background: var(--mahogany); color: var(--gold-light);
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 0.1em;
+    }
+    .user-panel-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; font-size: 0.82rem; color: var(--mid);
+      cursor: pointer; transition: background var(--transition);
+      border-bottom: 1px solid var(--cream);
+    }
+    .user-panel-item:hover { background: var(--cream); color: var(--mahogany); }
+    .user-panel-item i { width: 16px; color: var(--terracotta); }
+
+    /* ===== MOBILE NAV ===== */
+    #mobile-nav {
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--white); z-index: 999;
+      transform: translateY(-100%); transition: transform 0.4s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    #mobile-nav.open { transform: translateY(0); }
+    .mobile-nav-links { list-style: none; }
+    .mobile-nav-links li { border-bottom: 1px solid var(--cream); }
+    .mobile-nav-links a {
+      display: block; padding: 14px 2rem;
+      font-family: 'Cinzel', serif; font-size: 0.8rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--mahogany);
+    }
+    .mobile-nav-links a:hover { background: var(--cream); }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== BACK TO TOP ===== */
+    #back-top {
+      position: fixed; bottom: 2rem; left: 2rem;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--mahogany); color: var(--gold-light);
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 400;
+    }
+    #back-top.visible { opacity: 1; transform: translateY(0); }
+    #back-top:hover { background: var(--terracotta); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .collections-grid {
+        grid-template-columns: 1fr 1fr; margin: 1.5rem;
+      }
+      .collection-card:first-child { grid-row: auto; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .about-section { margin: 2rem 1.5rem; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      #navbar { padding: 0 1.2rem; }
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .collections-grid { grid-template-columns: 1fr; margin: 1rem; }
+      .collection-card { aspect-ratio: 4/3; }
+      .about-section { grid-template-columns: 1fr; }
+      .about-img { aspect-ratio: 16/9; }
+      .about-content { padding: 2rem 1.5rem; }
+      .about-stats { gap: 1.5rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; padding: 1rem 1.5rem; }
+      .products-section { padding: 0 1rem 3rem; }
+      #cart-drawer, #wishlist-drawer { width: 100%; }
+      .product-modal { grid-template-columns: 1fr; max-height: 95vh; }
+      .modal-img-side { max-height: 280px; }
+    }
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">ADDA JAIPUR</div>
+  <div class="loader-tagline">Celebrating Elegance · Crafting Style · Defining You</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="transparent">
+  <a href="#hero" class="nav-logo">ADDA JAIPUR</a>
+
+  <ul class="nav-links">
+    <li><a href="#hero" class="nav-link active">Home</a></li>
+    <li><a href="#kurtas" class="nav-link">Kurtas</a></li>
+    <li><a href="#kurta-sets" class="nav-link">Kurta Sets</a></li>
+    <li><a href="#gowns" class="nav-link">Gowns</a></li>
+    <li><a href="#saanjh" class="nav-link">Saanjh</a></li>
+    <li><a href="#nazarah" class="nav-link">Nazarah</a></li>
+    <li><a href="#rimjhim" class="nav-link">Rimjhim</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="nav-search">
+      <input type="text" id="search-input" placeholder="Search products…">
+    </div>
+    <button class="nav-action-btn" id="search-toggle-btn" title="Search"><i class="fas fa-search"></i></button>
+    <button class="nav-action-btn" id="auth-btn" title="Account"><i class="fas fa-user"></i>
+      <div class="user-panel" id="user-panel">
+        <div class="user-panel-header" id="panel-greeting">My Account</div>
+        <div class="user-panel-item" id="panel-login-item" onclick="openAuth()">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </div>
+        <div class="user-panel-item" id="panel-logout-item" style="display:none" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Sign Out
+        </div>
+        <div class="user-panel-item" onclick="openWishlist()">
+          <i class="fas fa-heart"></i> Wishlist
+        </div>
+        <div class="user-panel-item" onclick="openCart()">
+          <i class="fas fa-shopping-bag"></i> Cart
+        </div>
+      </div>
+    </button>
+    <button class="nav-action-btn" id="wishlist-btn" title="Wishlist" onclick="openWishlist()">
+      <i class="fas fa-heart"></i>
+      <span class="badge" id="wishlist-count">0</span>
+    </button>
+    <button class="nav-action-btn" id="cart-btn" title="Cart" onclick="openCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="badge" id="cart-count">0</span>
+    </button>
+    <button class="menu-toggle" id="menu-toggle-btn" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav">
+  <ul class="mobile-nav-links">
+    <li><a href="#hero" onclick="closeMobileNav()">Home</a></li>
+    <li><a href="#kurtas" onclick="closeMobileNav()">Kurtas</a></li>
+    <li><a href="#kurta-sets" onclick="closeMobileNav()">Kurta Sets</a></li>
+    <li><a href="#gowns" onclick="closeMobileNav()">Gowns</a></li>
+    <li><a href="#saanjh" onclick="closeMobileNav()">Saanjh</a></li>
+    <li><a href="#nazarah" onclick="closeMobileNav()">Nazarah</a></li>
+    <li><a href="#rimjhim" onclick="closeMobileNav()">Rimjhim</a></li>
+    <li><a href="#about" onclick="closeMobileNav()">About</a></li>
+    <li><a href="#contact" onclick="closeMobileNav()">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">New Collection — Summer 2025</span>
+    <h1 class="hero-title">ADDA <span>JAIPUR</span></h1>
+    <span class="hero-sub">"Adaa – Celebrating Elegance, Crafting Style, Defining You."</span>
+    <div class="hero-ctas">
+      <a href="#collections" class="btn-primary"><span>Explore Collections</span></a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee-track">
+    <span class="marquee-item">Free Shipping on Orders Above ₹999 <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">New Arrivals Every Week <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Handcrafted in Jaipur <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Easy Returns Within 7 Days <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">COD Available <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Free Shipping on Orders Above ₹999 <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">New Arrivals Every Week <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Handcrafted in Jaipur <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Easy Returns Within 7 Days <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">COD Available <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<div id="collections">
+  <div class="section-heading reveal">
+    <span class="eyebrow">Our Signature Lines</span>
+    <h2>FEATURED COLLECTIONS</h2>
+    <div class="rule"></div>
+  </div>
+
+  <div class="collections-grid reveal">
+    <div class="collection-card" onclick="scrollToSection('kurtas')">
+      <img src="pic/card1.webp" alt="Rimjhim Collection" loading="lazy">
+      <div class="collection-card-overlay">
+        <span class="collection-card-label">Collection 01</span>
+        <h3>RIMJHIM</h3>
+        <p>Rayon Solid Frontslit Straight Kurti with Pockets — named after the gentle rhythm of rain.</p>
+        <a href="rimjhim.html">Explore <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="collection-card" onclick="scrollToSection('kurta-sets')">
+      <img src="pic/card2.webp" alt="Nazarh Collection" loading="lazy">
+      <div class="collection-card-overlay">
+        <span class="collection-card-label">Collection 02</span>
+        <h3>NAZARH</h3>
+        <p>Silk Crêpe Heavy Embroidery Kurti & Salwar with Dupatta — luxurious festive wear.</p>
+        <a href="nazarh.html">Explore <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="collection-card" onclick="scrollToSection('gowns')">
+      <img src="pic/card3.webp" alt="Saanjh Collection" loading="lazy">
+      <div class="collection-card-overlay">
+        <span class="collection-card-label">Collection 03</span>
+        <h3>SAANJH</h3>
+        <p>Silk with elegant floral prints and hand embroidery — tradition meets modern grace.</p>
+        <a href="saanjh.html">Explore <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div id="search-results-section" style="display:none; padding: 2rem 2rem 0;">
+  <div class="section-heading" style="padding: 1rem 0 0;">
+    <h2 style="font-size:1.4rem;">Search Results</h2>
+    <div class="rule"></div>
+  </div>
+  <div class="products-scroll" id="search-results-grid" style="margin-top:1.5rem;"></div>
+  <div style="text-align:center; margin:1.5rem 0;">
+    <button onclick="clearSearch()" class="btn-primary" style="font-size:0.72rem;padding:10px 24px;"><span>Clear Search</span></button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products-section">
+
+  <!-- KURTAS -->
+  <div id="kurtas">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Everyday Elegance</span>
+      <h2>KURTAS</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="category-header reveal">
+      <h3>A-Line Kurtas</h3>
+      <a href="#kurtas" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="aline-grid"></div>
+
+    <div class="category-header reveal" style="margin-top:3rem;">
+      <h3>Straight Kurtas</h3>
+      <a href="#kurtas" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="straight-grid"></div>
+
+    <div class="category-header reveal" style="margin-top:3rem;">
+      <h3>Embroidery Kurtas</h3>
+      <a href="#kurtas" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="embroidery-grid"></div>
+  </div>
+
+  <!-- KURTA SETS -->
+  <div id="kurta-sets">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Complete Ensembles</span>
+      <h2>KURTA SETS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="category-header reveal">
+      <h3>Kurta with Dupatta</h3>
+      <a href="#kurta-sets" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="ksets-grid"></div>
+  </div>
+
+  <!-- GOWNS -->
+  <div id="gowns">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Grand Occasions</span>
+      <h2>GOWNS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="category-header reveal">
+      <h3>A-Mal Gowns</h3>
+      <a href="#gowns" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="gowns-grid"></div>
+  </div>
+
+  <!-- BOTTOMS -->
+  <div id="bottoms">
+    <div class="section-heading reveal">
+      <span class="eyebrow">The Perfect Pair</span>
+      <h2>BOTTOMS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="products-scroll reveal" id="bottoms-grid"></div>
+  </div>
+
+  <!-- TOPS -->
+  <div id="tops">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Effortless Style</span>
+      <h2>TOPS</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="products-scroll reveal" id="tops-grid"></div>
+  </div>
+
+  <!-- SAANJH COLLECTION -->
+  <div id="saanjh">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Signature Collection</span>
+      <h2>SAANJH</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="category-header reveal">
+      <h3>Silk Floral &amp; Hand Embroidery</h3>
+      <a href="saanjh.html" class="view-all">Full Collection <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="saanjh-grid"></div>
+  </div>
+
+  <!-- NAZARAH COLLECTION -->
+  <div id="nazarah">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Luxury Heritage</span>
+      <h2>NAZARAH</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="category-header reveal">
+      <h3>Silk Crêpe Heavy Embroidery with Dupatta</h3>
+      <a href="nazarh.html" class="view-all">Full Collection <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="nazarah-grid"></div>
+  </div>
+
+  <!-- RIMJHIM COLLECTION -->
+  <div id="rimjhim">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Everyday Artistry</span>
+      <h2>RIMJHIM</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="category-header reveal">
+      <h3>Rayon Solid Frontslit Kurtis with Pockets</h3>
+      <a href="rimjhim.html" class="view-all">Full Collection <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-scroll reveal" id="rimjhim-grid"></div>
+  </div>
+
+
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-section reveal">
+    <div class="about-img">
+      <img src="pic/adj.webp" alt="About Adda Jaipur" loading="lazy">
+    </div>
+    <div class="about-content">
+      <span class="eyebrow">Our Heritage</span>
+      <h2>Discover Adaa Jaipur</h2>
+      <p>Adaa, with its in-house exclusive feminine brand, has earned a strong reputation in the fashion industry. With an impressive range of collections — Kurtis, Palazzos, Gowns, Shararas, and more — Adaa caters to the diverse fashion needs of today's Indian woman.</p>
+      <p>Whether you're seeking traditional Indian wear or contemporary silhouettes, every piece is crafted with intention and care, carrying the spirit of Jaipur's rich textile heritage.</p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Styles</div>
+        </div>
+        <div>
+          <div class="stat-num">50K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+      </div>
+      <a href="#collections" class="btn-primary" style="width:fit-content;"><span>Shop Now</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand-name">ADDA JAIPUR</div>
+      <p>Celebrating elegance, crafting style, and defining you — one ensemble at a time from the heart of Jaipur.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Policies</h4>
+      <ul>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919828170003" style="color:var(--muted)">+91 98281 70003</a></p>
+      <p><i class="fas fa-map-marker-alt"></i> H-5, RIICO Mansarovar Industrial Area, Jaipur - 302020</p>
+      <p><i class="fas fa-envelope"></i> hello@addajaipur.in</p>
+      <p><i class="fas fa-clock"></i> Mon–Sat, 10am–6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Adda Jaipur. All rights reserved.</p>
+    <p>Designed with <i class="fas fa-heart" style="color:var(--terracotta)"></i> in Jaipur</p>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+<div id="cart-drawer">
+  <div class="drawer-header">
+    <h3><i class="fas fa-shopping-bag" style="margin-right:8px;color:var(--terracotta)"></i> My Cart</h3>
+    <button class="close-drawer" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout <i class="fas fa-arrow-right" style="margin-left:8px"></i></button>
+  </div>
+</div>
+
+<!-- WISHLIST DRAWER -->
+<div id="wishlist-drawer">
+  <div class="drawer-header">
+    <h3><i class="fas fa-heart" style="margin-right:8px;color:var(--terracotta)"></i> My Wishlist</h3>
+    <button class="close-drawer" onclick="closeWishlist()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="wishlist-items-container"></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div id="auth-overlay" onclick="handleAuthOverlayClick(event)">
+  <div class="auth-modal">
+    <div class="auth-header">
+      <div class="brand">ADDA JAIPUR</div>
+      <p>Your style, your story.</p>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</div>
+      <div class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</div>
+    </div>
+    <div class="auth-body">
+      <div id="auth-error" class="auth-error"></div>
+      <!-- Sign In -->
+      <div id="signin-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signin-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signin-password" placeholder="••••••••">
+        </div>
+        <button class="auth-submit" onclick="signIn()">Sign In</button>
+        <p class="auth-message">Don't have an account? <span style="color:var(--terracotta);cursor:pointer" onclick="switchAuthTab('signup')">Create one</span></p>
+      </div>
+      <!-- Sign Up -->
+      <div id="signup-form" style="display:none">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password">
+        </div>
+        <button class="auth-submit" onclick="signUp()">Create Account</button>
+        <p class="auth-message">Already have an account? <span style="color:var(--terracotta);cursor:pointer" onclick="switchAuthTab('signin')">Sign In</span></p>
+      </div>
+    </div>
+    <div class="auth-close-wrap">
+      <span class="auth-close" onclick="closeAuth()">Continue browsing without signing in</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div id="product-overlay" onclick="handleProductOverlayClick(event)">
+  <div class="product-modal" id="product-modal">
+    <div class="modal-img-side">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-info-side">
+      <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-category" id="modal-category"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-price" id="modal-price"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="size-label">Select Size</div>
+      <div class="size-options" id="modal-sizes">
+        <button class="size-btn" onclick="selectSize(this)">XS</button>
+        <button class="size-btn" onclick="selectSize(this)">S</button>
+        <button class="size-btn selected" onclick="selectSize(this)">M</button>
+        <button class="size-btn" onclick="selectSize(this)">L</button>
+        <button class="size-btn" onclick="selectSize(this)">XL</button>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-add-cart" onclick="addToCartFromModal()">
+          <i class="fas fa-shopping-bag" style="margin-right:8px"></i> Add to Cart
+        </button>
+        <button class="modal-wishlist" onclick="toggleWishlistFromModal()">
+          <i class="fas fa-heart"></i> <span id="modal-wishlist-text">Add to Wishlist</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+// ===== PRODUCT DATA =====
+const PRODUCTS = [
+  // ── A-Line Kurtas (12 items) ──────────────────────────────
+  { id:1,  name:'Printed Cotton Kurta — Navy',       category:'A-Line Kurta', section:'aline', price:1380, img:'pic/a-linek.jpg',   badge:'',        desc:'A beautifully crafted A-line kurta in soft printed cotton. Features intricate block prints and a flattering silhouette with a front-slit hem.' },
+  { id:2,  name:'Blue Printed Cotton Kurta',          category:'A-Line Kurta', section:'aline', price:1380, img:'pic/a-linek1.webp', badge:'Popular',  desc:'Vibrant blue printed cotton kurta with hand-block motifs. Lightweight and breathable, perfect for daily wear and casual outings.' },
+  { id:3,  name:'Pink Printed Cotton Kurta',          category:'A-Line Kurta', section:'aline', price:1880, img:'pic/a-linek2.webp', badge:'New',       desc:'Delicate pink print on premium cotton fabric. The A-line cut flatters all body types with ease and grace.' },
+  { id:4,  name:'Off White Printed Flex Kurta',       category:'A-Line Kurta', section:'aline', price:1199, img:'pic/a-linek3.webp', badge:'',        desc:'Classic off-white flex kurta with subtle printed detailing. Versatile enough for both casual and formal occasions.' },
+  { id:5,  name:'Purple Printed Cotton Kurta',        category:'A-Line Kurta', section:'aline', price:1199, img:'pic/a-linek4.webp', badge:'',        desc:'Rich purple hues on soft cotton — a statement piece for the season.' },
+  { id:6,  name:'Ethnic Floral A-Line Kurta',         category:'A-Line Kurta', section:'aline', price:1499, img:'pic/a-linek5.webp', badge:'',        desc:'Floral ethnic prints in a flowing A-line silhouette. Perfect for festive and casual wear alike.' },
+  { id:7,  name:'Jaipuri Block Print Kurta — Ochre',  category:'A-Line Kurta', section:'aline', price:1350, img:'pic/a-linek6.webp', badge:'',        desc:'Traditional Jaipuri block-print on soft cotton in warm ochre. An everyday classic that carries the spirit of Rajasthan.' },
+  { id:8,  name:'A-Line Kurta — Terracotta Motif',    category:'A-Line Kurta', section:'aline', price:1499, img:'pic/a-linek7.webp', badge:'',        desc:'Terracotta-toned kurta with geometric block-print detailing. Pairs beautifully with white palazzos.' },
+  { id:9,  name:'Cotton Kurta — Peacock Blue',        category:'A-Line Kurta', section:'aline', price:1299, img:'pic/a-linek8.webp', badge:'Popular',  desc:'Striking peacock blue A-line kurta with contrast border detailing at the hem and cuffs.' },
+  { id:10, name:'Sanganeri Print Kurta — Ivory',      category:'A-Line Kurta', section:'aline', price:1580, img:'pic/a-linek9.webp', badge:'New',       desc:'Authentic Sanganeri hand-block print on crisp ivory cotton. A timeless Jaipur-heritage piece.' },
+  { id:11, name:'Block Print Kurta — Marigold',       category:'A-Line Kurta', section:'aline', price:1399, img:'pic/a-link10.webp', badge:'',        desc:'Sunny marigold print on lightweight cotton-flex. Cheerful, breezy and perfect for summer days.' },
+  { id:12, name:'Dabu Print A-Line Kurta — Slate',    category:'A-Line Kurta', section:'aline', price:1680, img:'pic/a-linek11.webp',badge:'',        desc:'Rare Dabu mud-resist print on slate-grey cotton. Each piece is uniquely handcrafted by Jaipur artisans.' },
+
+  // ── Straight Kurtas (5 items) ────────────────────────────
+  { id:13, name:'Floral Rayon Straight Kurta — Blush',  category:'Straight Kurta', section:'straight', price:1980, img:'pic/stkurta1.jpg', badge:'New',      desc:'A flowing rayon straight kurta adorned with delicate floral prints. Easy breezy fabric for summer days.' },
+  { id:14, name:'Rayon Straight Kurta — Teal',           category:'Straight Kurta', section:'straight', price:1899, img:'pic/stkurta2.jpg', badge:'',          desc:'Rich teal tones on premium rayon. Straight cut with side slits for a comfortable, modern silhouette.' },
+  { id:15, name:'Rayon Straight Kurta — Rose',            category:'Straight Kurta', section:'straight', price:1980, img:'pic/stkurta3.jpg', badge:'Popular',   desc:'Romantic rose-toned rayon with subtle print detailing. A wardrobe staple for every occasion.' },
+  { id:16, name:'Rayon Straight Kurta — Sage',            category:'Straight Kurta', section:'straight', price:1380, img:'pic/stkurta4.jpg', badge:'',          desc:'Cool sage green in lightweight rayon. Minimal print, maximum elegance.' },
+  { id:17, name:'Rayon Straight Kurta — Indigo',          category:'Straight Kurta', section:'straight', price:1899, img:'pic/stkurta5.jpg', badge:'',          desc:'Deep indigo tones in a crisp straight silhouette. Ideal for office and casual outings.' },
+
+  // ── Embroidery Kurtas (5 items) ──────────────────────────
+  { id:18, name:'Blue Embroidery Kurta',                  category:'Embroidery Kurta', section:'embroidery', price:1799, img:'pic/ekurta1.jpg', badge:'New',      desc:'Stunning blue base with intricate floral embroidery at the neckline and hem. A festive favourite.' },
+  { id:19, name:'Ethnic Embroidery Kurta — Peach',        category:'Embroidery Kurta', section:'embroidery', price:1899, img:'pic/ekurta2.jpg', badge:'',          desc:'Elegant peach fabric with dense ethnic embroidery. Round neck design with subtle mirror-work accents.' },
+  { id:20, name:'Embroidery Kurta — Maroon',              category:'Embroidery Kurta', section:'embroidery', price:1899, img:'pic/ekurta3.jpg', badge:'Popular',   desc:'Rich maroon with gold thread embroidery. Perfect for weddings and festive celebrations.' },
+  { id:21, name:'Embroidery Kurta — Mint',                category:'Embroidery Kurta', section:'embroidery', price:1899, img:'pic/ekurta4.jpg', badge:'',          desc:'Fresh mint kurta with contrasting white embroidery. Light and breezy for summer events.' },
+  { id:22, name:'Embroidery Kurta — Sunshine Yellow',     category:'Embroidery Kurta', section:'embroidery', price:1899, img:'pic/ekurta5.jpg', badge:'',          desc:'Sunny yellow base with intricate hand embroidery. A vibrant, joyful ensemble.' },
+
+  // ── Kurta Sets — Kurta with Dupatta (5 items) ────────────
+  { id:23, name:'Kurta Set — Deep Maroon',                category:'Kurta Set', section:'ksets', price:2595, img:'pic/ks1.webp', badge:'Premium', desc:'Exquisite maroon kurta set with matching dupatta. Cotton fabric with delicate print detailing throughout.' },
+  { id:24, name:'Kurta Set — Pastel Blue',                category:'Kurta Set', section:'ksets', price:1895, img:'pic/ks2.webp', badge:'',        desc:'Soft pastel blue kurta paired with an elegant dupatta. Light fabric ideal for spring and summer occasions.' },
+  { id:25, name:'Kurta Set — Forest Green',               category:'Kurta Set', section:'ksets', price:1895, img:'pic/ks3.webp', badge:'New',      desc:'Deep forest green with contrast dupatta. A classic combination that never goes out of style.' },
+  { id:26, name:'Kurta Set — Ivory Gold',                 category:'Kurta Set', section:'ksets', price:1895, img:'pic/ks.webp',  badge:'Premium', desc:'Ivory base with gold embroidery and matching dupatta. Perfect for festive occasions.' },
+  { id:27, name:'Kurta Set — Rust Orange',                category:'Kurta Set', section:'ksets', price:1895, img:'pic/ks5.webp', badge:'',        desc:'Warm rust orange kurta set with contrast block-print dupatta. Earthy tones for earthy elegance.' },
+
+  // ── Kurta Sets — Silk Kurta Sets (9 items — skurta) ──────
+  { id:28, name:'Silk Kurta Set — Coral',                 category:'Silk Kurta Set', section:'ksets', price:2999, img:'pic/skurta1.webp',  badge:'Premium', desc:'Luxurious coral silk kurta set with delicate woven motifs and a coordinating dupatta. A stunning festive ensemble.' },
+  { id:29, name:'Silk Kurta Set — Champagne',             category:'Silk Kurta Set', section:'ksets', price:2999, img:'pic/skuurta2.webp', badge:'New',     desc:'Champagne-toned silk with gold zari border. Understated luxury at its finest for weddings and receptions.' },
+  { id:30, name:'Silk Kurta Set — Emerald',               category:'Silk Kurta Set', section:'ksets', price:3199, img:'pic/skurta3.webp',  badge:'Popular', desc:'Deep emerald silk with intricate thread work. The richness of the colour makes it an event showstopper.' },
+  { id:31, name:'Silk Kurta Set — Dusty Rose',            category:'Silk Kurta Set', section:'ksets', price:2799, img:'pic/skurta4.webp',  badge:'',        desc:'Soft dusty rose silk kurta with floral embroidered yoke and flared sleeves. Romantic and refined.' },
+  { id:32, name:'Silk Kurta Set — Royal Blue',            category:'Silk Kurta Set', section:'ksets', price:3299, img:'pic/skurta5.webp',  badge:'Premium', desc:'Regal royal blue silk kurta set with contrast gold piping. Perfect for festive and formal occasions.' },
+  { id:33, name:'Silk Kurta Set — Tangerine',             category:'Silk Kurta Set', section:'ksets', price:2899, img:'pic/skurta6.webp',  badge:'',        desc:'Vibrant tangerine silk with hand-painted floral details. A bold, joyful choice for celebrations.' },
+  { id:34, name:'Silk Kurta Set — Lavender',              category:'Silk Kurta Set', section:'ksets', price:2799, img:'pic/skurta7.webp',  badge:'New',     desc:'Dreamy lavender silk with sequin embellishment at the neckline. Light and ethereal for evening events.' },
+  { id:35, name:'Silk Kurta Set — Burgundy',              category:'Silk Kurta Set', section:'ksets', price:3099, img:'pic/skurts8.webp',  badge:'',        desc:'Deep burgundy silk with traditional Jaipur embroidery. A classic choice for festive and wedding functions.' },
+  { id:36, name:'Silk Kurta Set — Sage Green',            category:'Silk Kurta Set', section:'ksets', price:2999, img:'pic/skurta9.webp',  badge:'Popular', desc:'Serene sage green silk with minimal embroidery and a flowing dupatta. Elegant yet effortless.' },
+
+  // ── Gowns (4 items) ──────────────────────────────────────
+  { id:37, name:'A-Mal Gown — Magenta',                   category:'Gown', section:'gowns', price:4595, img:'pic/gown4.jpg', badge:'Luxury',   desc:'A showstopping magenta gown in premium fabric. Floor-length with embellished neckline and flared silhouette.' },
+  { id:38, name:'A-Mal Gown — Teal',                      category:'Gown', section:'gowns', price:4595, img:'pic/gown1.jpg', badge:'New',       desc:'Regal teal floor-length gown with hand embroidery. The perfect choice for sangeet or reception events.' },
+  { id:39, name:'A-Mal Gown — Ivory',                     category:'Gown', section:'gowns', price:4595, img:'pic/gown3.jpg', badge:'Popular',   desc:'Timeless ivory gown with intricate gold thread work. Elegant and effortless for any grand occasion.' },
+  { id:40, name:'A-Mal Gown — Wine',                      category:'Gown', section:'gowns', price:4595, img:'pic/gown2.jpg', badge:'',          desc:'Deep wine-hued gown in flowing fabric with delicate border embroidery. Grace personified.' },
+
+  // ── Saanjh Collection (8 items — sa*) ────────────────────
+  { id:41, name:'Saanjh Silk Kurta — Blush Rose',         category:'Saanjh Collection', section:'saanjh', price:3499, img:'pic/sa1.jpg', badge:'New',       desc:'The SAANJH Silk features elegant floral prints on luxurious silk crêpe. Blush rose tones with hand embroidery at the yoke.' },
+  { id:42, name:'Saanjh Silk Set — Dusty Mauve',          category:'Saanjh Collection', section:'saanjh', price:3799, img:'pic/sa2.jpg', badge:'Popular',   desc:'Luxurious dusty mauve silk from the Saanjh collection. Complete set with dupatta and matching bottom.' },
+  { id:43, name:'Saanjh Silk Kurta — Ocean Teal',         category:'Saanjh Collection', section:'saanjh', price:3299, img:'pic/sa3.jpg', badge:'',          desc:'Ocean teal silk with delicate silver thread work. A refreshing yet regal addition to the Saanjh line.' },
+  { id:44, name:'Saanjh Embroidered Suit — Gold',         category:'Saanjh Collection', section:'saanjh', price:4199, img:'pic/sa4.jpg', badge:'Premium',   desc:'Rich gold silk with all-over embroidery. The centrepiece of the Saanjh collection — made for grand celebrations.' },
+  { id:45, name:'Saanjh Silk Set — Pomegranate',          category:'Saanjh Collection', section:'saanjh', price:3599, img:'pic/sa5.jpg', badge:'',          desc:'Pomegranate red silk with traditional Rajasthani mirror work and delicate hand embroidery.' },
+  { id:46, name:'Saanjh Kurta — Moonlight Ivory',         category:'Saanjh Collection', section:'saanjh', price:3299, img:'pic/sa6.jpg', badge:'New',       desc:'Moonlight ivory silk with subtle pearl and bead embellishments. Perfect for intimate evening events.' },
+  { id:47, name:'Saanjh Silk Set — Midnight Blue',        category:'Saanjh Collection', section:'saanjh', price:3899, img:'pic/sa7.jpg', badge:'Popular',   desc:'Deep midnight blue silk set from the Saanjh line. Hand-painted floral motifs with gold thread detailing.' },
+  { id:48, name:'Saanjh Silk Anarkali — Plum',            category:'Saanjh Collection', section:'saanjh', price:4299, img:'pic/sa8.jpg', badge:'Luxury',    desc:'Plum silk Anarkali with heavy zardozi embroidery. The statement piece of the Saanjh collection.' },
+
+  // ── Nazarah Collection (6 items — nazarah*) ──────────────
+  { id:49, name:'Nazarah Embroidery Suit — Rani Pink',    category:'Nazarah Collection', section:'nazarah', price:5499, img:'pic/nazarah1.jpg', badge:'Premium', desc:'The NAZARAH Silk Embroidery Work Kurti Salwar with Dupatta in rani pink. Luxurious silk crêpe with heavy hand embroidery.' },
+  { id:50, name:'Nazarah Silk Suit — Scarlet Red',        category:'Nazarah Collection', section:'nazarah', price:5799, img:'pic/nazarah2.jpg', badge:'Luxury',  desc:'Scarlet red NAZARAH suit in pure silk crêpe. Dense floral embroidery with mirror and sequin work throughout.' },
+  { id:51, name:'Nazarah Embroidery Set — Emerald',       category:'Nazarah Collection', section:'nazarah', price:5299, img:'pic/nazarah3.jpg', badge:'New',      desc:'Emerald green silk with gold and silver thread embroidery. The Nazarah collection at its most vibrant.' },
+  { id:52, name:'Nazarah Silk Suit — Royal Purple',       category:'Nazarah Collection', section:'nazarah', price:5499, img:'pic/nazarah4.jpg', badge:'',          desc:'Regal royal purple silk with intricate zardozi embroidery. An heirloom-quality piece from the Nazarah line.' },
+  { id:53, name:'Nazarah Embroidery Set — Peach Gold',    category:'Nazarah Collection', section:'nazarah', price:5199, img:'pic/nazarah5.jpg', badge:'Popular',   desc:'Soft peach silk with gold thread and sequin embroidery. Perfect for wedding functions and sangeet nights.' },
+  { id:54, name:'Nazarah Bridal Suit — Ivory',            category:'Nazarah Collection', section:'nazarah', price:6299, img:'pic/nazarah6.jpg', badge:'Bridal',    desc:'Ivory bridal silk suit with all-over pearl and zari embroidery. The crown jewel of the Nazarah collection.' },
+
+  // ── Rimjhim Collection (3 items — s*) ─────────────────────
+  { id:55, name:'Rimjhim Rayon Kurti — Coral Bloom',     category:'Rimjhim Collection', section:'rimjhim', price:1599, img:'pic/s1.webp', badge:'New',      desc:'Named after the rhythm of rain, this Rimjhim rayon kurti features vibrant coral block prints with a front-slit straight cut.' },
+  { id:56, name:'Rimjhim Rayon Kurti — Sapphire',        category:'Rimjhim Collection', section:'rimjhim', price:1499, img:'pic/s2.webp', badge:'Popular',   desc:'Sapphire blue Rimjhim kurti with contrast white block print. Side pockets and a relaxed fit for everyday elegance.' },
+  { id:57, name:'Rimjhim Rayon Kurti — Jade Green',      category:'Rimjhim Collection', section:'rimjhim', price:1699, img:'pic/s3.webp', badge:'',          desc:'Jade green with subtle geometric block print. The Rimjhim collection celebrates Indian culture through vibrant colour.' },
+
+  // ── Bottoms (4 items) ────────────────────────────────────
+  { id:58, name:'Palazzo Pants — Ivory',                  category:'Bottom', section:'bottoms', price:1199, img:'pic/b1.jpg', badge:'',    desc:'Wide-leg palazzo in breathable cotton. Pairs beautifully with any kurta or top.' },
+  { id:59, name:'Sharara — Beige',                        category:'Bottom', section:'bottoms', price:1199, img:'pic/b2.jpg', badge:'New',  desc:'Flared sharara in soft beige fabric with subtle printed border. Classic ethnic bottom wear.' },
+  { id:60, name:'Printed Cotton Pants',                   category:'Bottom', section:'bottoms', price:1199, img:'pic/b3.jpg', badge:'',    desc:'Cotton block-print pants for casual and semi-formal wear. Comfortable and stylish with any kurta.' },
+  { id:61, name:'Culottes — Block Print',                 category:'Bottom', section:'bottoms', price:1199, img:'pic/b4.jpg', badge:'',    desc:'Block printed culottes in cotton fabric. Trendy and breathable for warm weather.' },
+
+  // ── Tops (5 items) ───────────────────────────────────────
+  { id:62, name:'Floral Ethnic Crop Top',                 category:'Top', section:'tops', price:2899, img:'pic/cod1.webp', badge:'New',      desc:'Vibrant floral crop top with tie detail. Pairs perfectly with palazzos and skirts for a festive look.' },
+  { id:63, name:'Printed Peplum Top',                     category:'Top', section:'tops', price:2899, img:'pic/cod2.webp', badge:'',          desc:'Elegant peplum silhouette with all-over block print. Flattering for all body types.' },
+  { id:64, name:'Ethnic Silk Top',                        category:'Top', section:'tops', price:2899, img:'pic/cod3.webp', badge:'Popular',   desc:'Luxurious silk top with minimal embroidery at the neckline. Versatile ethnic wear for any occasion.' },
+  { id:65, name:'Embroidered Chiffon Top',                category:'Top', section:'tops', price:2899, img:'pic/cod4.webp', badge:'',          desc:'Lightweight chiffon with delicate floral embroidery. Perfect for layering or standalone statement wear.' },
+  { id:66, name:'Asymmetric Print Top',                   category:'Top', section:'tops', price:2899, img:'pic/cod5.webp', badge:'New',       desc:'Trendy asymmetric hem with all-over ethnic print. A modern twist on traditional Jaipuri style.' },
+];
+
+// ===== STATE =====
+let cart = JSON.parse(localStorage.getItem('adda_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('adda_wishlist') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('adda_user') || 'null');
+let users = JSON.parse(localStorage.getItem('adda_users') || '[]');
+let currentProductModal = null;
+let selectedSize = 'M';
+
+// ===== SAVE STATE =====
+function saveState() {
+  localStorage.setItem('adda_cart', JSON.stringify(cart));
+  localStorage.setItem('adda_wishlist', JSON.stringify(wishlist));
+}
+
+// ===== RENDER PRODUCT CARD =====
+function renderCard(product) {
+  const inWishlist = wishlist.some(w => w.id === product.id);
+  return `
+    <div class="product-card" onclick="openProductModal(${product.id})">
+      <div class="product-img-wrap">
+        <img src="${product.img}" alt="${product.name}" loading="lazy">
+        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+        <div class="product-actions" onclick="event.stopPropagation()">
+          <button class="product-action-btn ${inWishlist ? 'wishlisted' : ''}" 
+            onclick="toggleWishlist(${product.id}, this)" title="Wishlist">
+            <i class="fa${inWishlist ? 's' : 'r'} fa-heart"></i>
+          </button>
+          <button class="product-action-btn" onclick="addToCart(${product.id}, 'M')" title="Add to Cart">
+            <i class="fas fa-shopping-bag"></i>
+          </button>
+        </div>
+        <div class="quick-view-btn">Quick View</div>
+      </div>
+      <div class="product-info">
+        <h4>${product.name}</h4>
+        <div class="product-sizes">S · M · L · XL</div>
+        <div class="product-price-row">
+          <span class="product-price">₹${product.price.toLocaleString('en-IN')}</span>
+          <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${product.id}, 'M')">Add</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== RENDER ALL GRIDS =====
+function renderGrids() {
+  const sections = ['aline','straight','embroidery','ksets','gowns','bottoms','tops','saanjh','nazarah','rimjhim'];
+  sections.forEach(s => {
+    const el = document.getElementById(s+'-grid');
+    if (el) {
+      el.innerHTML = PRODUCTS.filter(p => p.section === s).map(renderCard).join('');
+    }
+  });
+}
+
+// ===== CART =====
+function addToCart(productId, size) {
+  size = size || selectedSize || 'M';
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  const existing = cart.find(c => c.id === productId && c.size === size);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, size, qty: 1 });
+  }
+  saveState(); updateCartCount(); renderCart();
+  showToast(`<i class="fas fa-check"></i> Added to cart`, 'success');
+  animateBadge('cart-count');
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s,c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+  document.getElementById('wishlist-count').textContent = wishlist.length;
+}
+
+function renderCart() {
+  const container = document.getElementById('cart-items-container');
+  if (!cart.length) {
+    container.innerHTML = `<div class="cart-empty">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your cart is empty.<br>Start exploring our collections!</p>
+    </div>`;
+    document.getElementById('cart-total').textContent = '₹0';
+    return;
+  }
+  container.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <div class="cart-item-size">Size: ${item.size}</div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(${i}, -1)"><i class="fas fa-minus" style="font-size:0.65rem"></i></button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i}, 1)"><i class="fas fa-plus" style="font-size:0.65rem"></i></button>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${i})"><i class="fas fa-trash-alt"></i> Remove</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,c) => s + c.price * c.qty, 0);
+  document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+function changeQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  saveState(); updateCartCount(); renderCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  saveState(); updateCartCount(); renderCart();
+  showToast('<i class="fas fa-trash-alt"></i> Removed from cart');
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-drawer').classList.add('open');
+  closeWishlist();
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-drawer').classList.remove('open');
+}
+
+function checkout() {
+  if (!currentUser) {
+    closeCart();
+    openAuth();
+    showToast('<i class="fas fa-info-circle"></i> Please sign in to checkout');
+    return;
+  }
+  if (!cart.length) { showToast('<i class="fas fa-info-circle"></i> Your cart is empty'); return; }
+  showToast('<i class="fas fa-check-circle"></i> Order placed successfully! Thank you.', 'success');
+  cart = []; saveState(); updateCartCount(); renderCart();
+  setTimeout(closeCart, 600);
+}
+
+// ===== WISHLIST =====
+function toggleWishlist(productId, btn) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  const idx = wishlist.findIndex(w => w.id === productId);
+  if (idx > -1) {
+    wishlist.splice(idx, 1);
+    if (btn) { btn.classList.remove('wishlisted'); btn.innerHTML = '<i class="far fa-heart"></i>'; }
+    showToast('<i class="far fa-heart"></i> Removed from wishlist');
+  } else {
+    wishlist.push(product);
+    if (btn) { btn.classList.add('wishlisted'); btn.innerHTML = '<i class="fas fa-heart"></i>'; }
+    showToast('<i class="fas fa-heart"></i> Added to wishlist', 'success');
+    animateBadge('wishlist-count');
+  }
+  saveState(); updateCartCount(); renderWishlist();
+}
+
+function renderWishlist() {
+  const container = document.getElementById('wishlist-items-container');
+  if (!wishlist.length) {
+    container.innerHTML = `<div class="cart-empty">
+      <i class="fas fa-heart"></i>
+      <p>Your wishlist is empty.<br>Save items you love!</p>
+    </div>`; return;
+  }
+  container.innerHTML = wishlist.map((item, i) => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <div class="cart-item-size">${item.category}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="add-cart-btn" onclick="addToCart(${item.id}, 'M')">Add to Cart</button>
+          <button class="remove-btn" onclick="removeFromWishlist(${i})" style="font-size:0.75rem">
+            <i class="fas fa-times"></i> Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeFromWishlist(index) {
+  wishlist.splice(index, 1);
+  saveState(); updateCartCount(); renderWishlist(); renderGrids();
+}
+
+function openWishlist() {
+  renderWishlist();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('wishlist-drawer').classList.add('open');
+  closeCart();
+}
+function closeWishlist() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('wishlist-drawer').classList.remove('open');
+}
+
+// ===== AUTH =====
+function openAuth() {
+  document.getElementById('auth-overlay').classList.add('open');
+  document.getElementById('auth-error').style.display = 'none';
+}
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('open');
+}
+function handleAuthOverlayClick(e) {
+  if (e.target === document.getElementById('auth-overlay')) closeAuth();
+}
+function switchAuthTab(tab) {
+  document.getElementById('signin-form').style.display = tab === 'signin' ? 'block' : 'none';
+  document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('tab-signin').classList.toggle('active', tab === 'signin');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+  document.getElementById('auth-error').style.display = 'none';
+}
+
+function signIn() {
+  const email = document.getElementById('signin-email').value.trim();
+  const pass = document.getElementById('signin-password').value;
+  const errEl = document.getElementById('auth-error');
+  if (!email || !pass) { showAuthError('Please fill in all fields.'); return; }
+  const user = users.find(u => u.email === email && u.password === pass);
+  if (!user) { showAuthError('Invalid email or password.'); return; }
+  currentUser = { name: user.name, email: user.email };
+  localStorage.setItem('adda_user', JSON.stringify(currentUser));
+  updateUserUI(); closeAuth();
+  showToast(`<i class="fas fa-smile"></i> Welcome back, ${user.name}!`, 'success');
+}
+
+function signUp() {
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-password').value;
+  if (!name || !email || !pass) { showAuthError('Please fill in all fields.'); return; }
+  if (pass.length < 6) { showAuthError('Password must be at least 6 characters.'); return; }
+  if (users.find(u => u.email === email)) { showAuthError('An account with this email already exists.'); return; }
+  users.push({ name, email, password: pass });
+  localStorage.setItem('adda_users', JSON.stringify(users));
+  currentUser = { name, email };
+  localStorage.setItem('adda_user', JSON.stringify(currentUser));
+  updateUserUI(); closeAuth();
+  showToast(`<i class="fas fa-star"></i> Welcome to Adda Jaipur, ${name}!`, 'success');
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('adda_user');
+  updateUserUI();
+  showToast('<i class="fas fa-sign-out-alt"></i> Signed out successfully');
+  document.getElementById('user-panel').classList.remove('open');
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('auth-error');
+  el.textContent = msg; el.style.display = 'block';
+}
+
+function updateUserUI() {
+  const greeting = document.getElementById('panel-greeting');
+  const loginItem = document.getElementById('panel-login-item');
+  const logoutItem = document.getElementById('panel-logout-item');
+  if (currentUser) {
+    greeting.textContent = `Hi, ${currentUser.name.split(' ')[0]}`;
+    loginItem.style.display = 'none';
+    logoutItem.style.display = 'flex';
+  } else {
+    greeting.textContent = 'My Account';
+    loginItem.style.display = 'flex';
+    logoutItem.style.display = 'none';
+  }
+}
+
+// ===== PRODUCT MODAL =====
+function openProductModal(productId) {
+  const product = PRODUCTS.find(p => p.id === productId);
+  if (!product) return;
+  currentProductModal = product;
+  document.getElementById('modal-img').src = product.img;
+  document.getElementById('modal-img').alt = product.name;
+  document.getElementById('modal-category').textContent = product.category;
+  document.getElementById('modal-title').textContent = product.name;
+  document.getElementById('modal-price').textContent = '₹' + product.price.toLocaleString('en-IN');
+  document.getElementById('modal-desc').textContent = product.desc;
+  selectedSize = 'M';
+  document.querySelectorAll('.size-btn').forEach(b => {
+    b.classList.toggle('selected', b.textContent === 'M');
+  });
+  const inWishlist = wishlist.some(w => w.id === productId);
+  document.getElementById('modal-wishlist-text').textContent = inWishlist ? 'In Wishlist ✦' : 'Add to Wishlist';
+  document.getElementById('product-overlay').classList.add('open');
+}
+
+function closeProductModal() {
+  document.getElementById('product-overlay').classList.remove('open');
+  currentProductModal = null;
+}
+
+function handleProductOverlayClick(e) {
+  if (e.target === document.getElementById('product-overlay')) closeProductModal();
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedSize = btn.textContent;
+}
+
+function addToCartFromModal() {
+  if (!currentProductModal) return;
+  addToCart(currentProductModal.id, selectedSize);
+  closeProductModal();
+  openCart();
+}
+
+function toggleWishlistFromModal() {
+  if (!currentProductModal) return;
+  toggleWishlist(currentProductModal.id, null);
+  const inWishlist = wishlist.some(w => w.id === currentProductModal.id);
+  document.getElementById('modal-wishlist-text').textContent = inWishlist ? 'In Wishlist ✦' : 'Add to Wishlist';
+  renderGrids();
+}
+
+// ===== SEARCH =====
+document.getElementById('search-toggle-btn').addEventListener('click', () => {
+  const input = document.getElementById('search-input');
+  input.classList.toggle('open');
+  if (input.classList.contains('open')) {
+    input.focus();
+  } else {
+    input.value = '';
+    clearSearch();
+  }
+});
+
+document.getElementById('search-input').addEventListener('input', debounce(e => {
+  const q = e.target.value.trim().toLowerCase();
+  if (q.length < 2) { clearSearch(); return; }
+  const results = PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.category.toLowerCase().includes(q) ||
+    p.desc.toLowerCase().includes(q)
+  );
+  showSearchResults(results, q);
+}, 300));
+
+function showSearchResults(results, q) {
+  const section = document.getElementById('search-results-section');
+  const grid = document.getElementById('search-results-grid');
+  section.style.display = 'block';
+  section.querySelector('h2').textContent = `Results for "${q}" (${results.length})`;
+  grid.innerHTML = results.length ? results.map(renderCard).join('') : '<p style="color:var(--muted);padding:1rem">No products found.</p>';
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearSearch() {
+  document.getElementById('search-results-section').style.display = 'none';
+  document.getElementById('search-results-grid').innerHTML = '';
+}
+
+function debounce(fn, delay) {
+  let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+}
+
+// ===== TOAST =====
+function showToast(html, type = '') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = html;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'toastOut 0.3s ease forwards';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+function animateBadge(id) {
+  const badge = document.getElementById(id);
+  badge.classList.remove('bump');
+  void badge.offsetWidth;
+  badge.classList.add('bump');
+}
+
+// ===== NAVBAR =====
+function handleNavScroll() {
+  const scrolled = window.scrollY > 60;
+  document.getElementById('navbar').classList.toggle('scrolled', scrolled);
+  document.getElementById('navbar').classList.toggle('transparent', !scrolled);
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+}
+
+// ===== NAV ACTIVE LINKS =====
+function highlightNavLinks() {
+  const sections = document.querySelectorAll('[id]');
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+
+// ===== MOBILE NAV =====
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ===== USER PANEL TOGGLE =====
+document.getElementById('auth-btn').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('user-panel').classList.toggle('open');
+});
+document.addEventListener('click', () => {
+  document.getElementById('user-panel').classList.remove('open');
+});
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== SECTION SCROLL HELPER =====
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== INIT =====
+window.addEventListener('scroll', () => { handleNavScroll(); highlightNavLinks(); }, { passive: true });
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1800);
+  renderGrids();
+  updateCartCount();
+  updateUserUI();
+  handleNavScroll();
+  // Re-observe dynamically added elements
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  }, 100);
+});
+
+// Image fallback: normalize relative pic paths and provide a placeholder when an image fails to load
+window.addEventListener('load', () => {
+  const placeholder = './pic/logo_bg.png';
+  document.querySelectorAll('img').forEach(img => {
+    // normalize src that begins with "pic/" to "./pic/" (helps when opening file directly)
+    const src = img.getAttribute('src') || '';
+    if (src.startsWith('pic/')) img.src = './' + src;
+
+    // add error handler to attempt corrected path or show placeholder
+    img.addEventListener('error', function onErr() {
+      // prevent infinite loop
+      img.removeEventListener('error', onErr);
+      const name = (img.getAttribute('src') || '').split('/').pop();
+      if (name) {
+        const tryPath = './pic/' + name;
+        if (img.src.indexOf(tryPath) === -1) {
+          img.src = tryPath;
+          return;
+        }
+      }
+      img.src = placeholder;
+    });
+  });
+});
+</script>
+</body>
+</html>
